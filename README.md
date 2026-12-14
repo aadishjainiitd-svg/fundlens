@@ -2,16 +2,20 @@
 
 **Ten funds. One clear picture.** A working mutual-fund look-through analyzer built for the Giga Capital AI-first trainees application.
 
-## Run
+## Open the app
 
-Requires Node.js 22 or later. The application has **no runtime dependencies** and ships with the actual source data.
+[Launch Fundlens on Vercel](https://fundlens-aadishjain15.vercel.app/). This deployment is private and requires access through Vercel Authentication.
+
+## Run locally
+
+Requires Node.js 22 or later. The application has **no runtime dependencies** and ships with the calculated dataset.
 
 ```powershell
 cd path\to\fundlens
 node server.mjs
 ```
 
-Open **http://127.0.0.1:4173**. The server listens only on the local computer. Keep its terminal open. The Vercel build uses `api/ask.js` for AI requests.
+Open the local address printed by the server. The Vercel build uses `api/ask.js` for AI requests.
 
 Click **AI settings**, enter a Groq API key, and save. The key stays in that browser tab's memory and is sent with each AI request to the server, then Groq. It is not written to files or browser storage. The default model is `openai/gpt-oss-20b`. Do not commit API keys.
 
