@@ -62,7 +62,7 @@ export const server=http.createServer(async(req,res)=>{
   }
   if(req.method!=='GET'&&req.method!=='HEAD')return json(res,405,{error:'Method not allowed.'});
   if(url.pathname==='/api/status')return json(res,200,{configured:!!apiKey,model:modelDefault,models:allowedModels,holdingsDate:dataset.holdingsDate});
-  const relative=url.pathname==='/'?'public/index.html':url.pathname.startsWith('/data/')?url.pathname.slice(1):'public'+url.pathname;
+  const relative=url.pathname==='/'?'public/index.html':'public'+url.pathname;
   const resolved=path.resolve(ROOT,decodeURIComponent(relative));const permitted=[path.join(ROOT,'public')+path.sep,path.join(ROOT,'data')+path.sep];if(!permitted.some(p=>resolved.startsWith(p)))return json(res,403,{error:'Forbidden.'});
   if(!fs.existsSync(resolved)||!fs.statSync(resolved).isFile())return json(res,404,{error:'Not found.'});
   const mime={'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.json':'application/json','.svg':'image/svg+xml','.xlsx':'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet','.txt':'text/plain; charset=utf-8','.csv':'text/csv; charset=utf-8'};
@@ -70,3 +70,4 @@ export const server=http.createServer(async(req,res)=>{
  }catch(e){return json(res,400,{error:e.name==='TimeoutError'?'Groq timed out. Please retry.':e.message.startsWith('Unexpected')?'AI returned an unreadable answer. Please retry.':e.message});}
 });
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url))server.listen(Number(process.env.PORT||4173),'127.0.0.1',()=>console.log('Fundlens ready at http://127.0.0.1:'+(process.env.PORT||4173)));
+
