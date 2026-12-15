@@ -17,7 +17,7 @@ node server.mjs
 
 Open the local address printed by the server. The Vercel build uses `api/ask.js` for AI requests.
 
-Click **AI settings**, enter a Groq API key, and save. The key stays in that browser tab's memory and is sent with each AI request to the server, then Groq. It is not written to files or browser storage. The default model is `openai/gpt-oss-20b`. Do not commit API keys.
+On Overview, select **Enable AI**, enter a Groq API key, and save. The key stays in that browser tab's memory and is sent with each AI request to the server, then Groq. It is not written to files or browser storage. The default model is `openai/gpt-oss-20b`. Do not commit API keys.
 
 All charts and calculations work without a key. AI requests require internet access and available Groq quota. No subscription upgrade or paid-plan setting is enabled by this app. Groq account availability and quotas determine whether a call is accepted.
 
