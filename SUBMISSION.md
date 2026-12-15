@@ -8,7 +8,7 @@ Does owning ten mutual funds create ten distinct sources of exposure? Fundlens m
 
 ## What I built
 
-A working local web application that combines the full monthly portfolios of ten funds, traces stock exposures to original workbook rows, measures overlap, evaluates real NAV-based performance against Nifty 500 TRI, and calculates cash-flow-matched XIRR. Groq explains verified facts through an evidence-linked interface.
+A private Vercel web application that combines the full monthly portfolios of ten funds, traces stock exposures to original workbook rows, measures overlap, evaluates real NAV-based performance against Nifty 500 TRI, and calculates cash-flow-matched XIRR. Groq explains verified facts through an evidence-linked interface.
 
 ## Findings in the illustrative ₹10 lakh portfolio
 
